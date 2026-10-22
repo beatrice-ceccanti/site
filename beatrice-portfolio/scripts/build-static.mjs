@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const modulePath = fileURLToPath(import.meta.url);
+const projectRoot = path.resolve(path.dirname(modulePath), "..");
 const outputDirectory = path.join(projectRoot, "dist");
 const supportedLanguages = ["it", "en", "de"];
 
@@ -46,9 +47,12 @@ const sectionCopy = {
   },
 };
 
-function normalizeBasePath(value) {
+export function normalizeBasePath(value) {
   const trimmed = (value ?? "").trim();
   if (!trimmed || trimmed === "/") return "";
+  if (trimmed.startsWith("//") || trimmed.includes("\\") || /\s/.test(trimmed)) {
+    throw new Error(`Invalid PAGES_BASE_PATH: ${value}`);
+  }
   const withLeadingSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
   const normalized = withLeadingSlash.replace(/\/+$/, "");
   if (normalized.includes("..") || /[?#]/.test(normalized)) {
@@ -58,9 +62,10 @@ function normalizeBasePath(value) {
 }
 
 const basePath = normalizeBasePath(process.env.PAGES_BASE_PATH);
-const siteUrl = (pathname = "/") => `${basePath}${pathname}` || "/";
+export const siteUrl = (pathname = "/", targetBasePath = basePath) =>
+  `${targetBasePath}${pathname}` || "/";
 
-function extractHome(source) {
+export function extractHome(source) {
   const prefix = "export const home=";
   const start = source.indexOf(prefix);
   if (start === -1) throw new Error("Unable to find the home HTML in app/home.ts");
@@ -69,18 +74,24 @@ function extractHome(source) {
   return JSON.parse(literal);
 }
 
-function rewriteRootUrls(html) {
+export function rewriteRootUrls(html, targetBasePath = basePath) {
   return html.replace(
     /(\s(?:href|src)=["'])\/(?!\/)/g,
-    (_match, attribute) => `${attribute}${basePath}/`,
+    (_match, attribute) => `${attribute}${targetBasePath}/`,
   );
 }
 
-function serializeForScript(value) {
+export function serializeForScript(value) {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
-function validateArticles(value) {
+function isIsoCalendarDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export function validateArticles(value) {
   if (!Array.isArray(value)) throw new Error("content/articles.json must contain an array");
 
   return value.map((article, index) => {
@@ -100,14 +111,23 @@ function validateArticles(value) {
     if (typeof article.body !== "string" || !article.body.trim()) {
       throw new Error(`${location}: body is required`);
     }
+    if (Object.hasOwn(article, "published") && typeof article.published !== "boolean") {
+      throw new Error(`${location}: published must be a boolean`);
+    }
+    if (
+      Object.hasOwn(article, "updated") &&
+      (typeof article.updated !== "string" || !isIsoCalendarDate(article.updated))
+    ) {
+      throw new Error(`${location}: updated must be a valid date in YYYY-MM-DD format`);
+    }
 
     return {
       section: article.section,
       language: article.language,
       title: article.title.trim(),
       body: article.body.trim(),
-      published: article.published !== false,
-      updated: typeof article.updated === "string" ? article.updated : "",
+      published: article.published ?? true,
+      updated: article.updated ?? "",
     };
   });
 }
@@ -208,7 +228,7 @@ ${pageHead}
 </html>`;
 }
 
-async function build() {
+export async function build() {
   const [homeSource, articleSource] = await Promise.all([
     readFile(path.join(projectRoot, "app", "home.ts"), "utf8"),
     readFile(path.join(projectRoot, "content", "articles.json"), "utf8"),
@@ -246,4 +266,6 @@ async function build() {
   );
 }
 
-await build();
+if (process.argv[1] && path.resolve(process.argv[1]) === modulePath) {
+  await build();
+}

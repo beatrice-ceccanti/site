@@ -1,45 +1,86 @@
-# Portfolio statico di Beatrice Ceccanti
+# Beatrice Ceccanti's static portfolio
 
-Il portfolio viene compilato come sito interamente statico nella cartella `dist`. Non richiede un server, un database o dipendenze npm ed è pronto per GitHub Pages.
+The portfolio is compiled as a fully static website in `dist/`. It does not require
+a server, database, or npm dependencies and is ready for GitHub Pages.
 
-## Anteprima locale
+## Requirements
 
-Serve Node.js 20 o successivo. Dalla cartella `beatrice-portfolio` esegui:
+- Node.js 20 or later.
+
+## Local preview
+
+From the `beatrice-portfolio` directory, run:
 
 ```sh
 npm run dev
 ```
 
-La build viene rigenerata e il sito è disponibile su <http://127.0.0.1:4173>. Per fermare il server usa `Ctrl+C`.
+The command rebuilds the site and serves it at <http://127.0.0.1:4173>. Press
+`Ctrl+C` to stop the server.
 
-Per generare soltanto i file statici:
+To generate only the static files:
 
 ```sh
 npm run build
 ```
 
-## Pubblicazione su GitHub Pages
+## Validation
 
-Il workflow `.github/workflows/pages.yml`, nella radice del repository, compila e pubblica automaticamente il sito a ogni push su `main`. Gestisce anche il prefisso `/site` del repository GitHub e gli eventuali domini personalizzati.
+Run the dependency-free Node.js tests:
 
-La prima volta, su GitHub:
+```sh
+npm test
+```
 
-1. Apri **Settings → Pages**.
-2. In **Build and deployment**, scegli **GitHub Actions** come sorgente.
-3. Esegui il push su `main` oppure avvia manualmente il workflow **Deploy portfolio to GitHub Pages** dalla scheda **Actions**.
+Rebuild and validate the generated output:
 
-Al termine il sito sarà normalmente disponibile su <https://beatrice-ceccanti.github.io/site/>.
+```sh
+npm run check
+```
 
-## Modificare il sito
+Run the complete local validation sequence:
 
-- `app/home.ts`: homepage, stili e traduzioni nelle tre lingue.
-- `public/portrait.png`: foto.
-- `public/sustainable-processes.png`: illustrazione.
+```sh
+npm run validate
+```
+
+`npm run check` always rebuilds `dist/` before inspecting it, so validation cannot
+accidentally pass against stale generated files.
+
+## GitHub Pages deployment
+
+The `.github/workflows/pages.yml` workflow at the repository root builds and deploys
+the site on every push to `main`. It handles the `/site` repository prefix and custom
+domains through `PAGES_BASE_PATH`.
+
+For the initial GitHub Pages setup:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, select **GitHub Actions** as the source.
+3. Push to `main` or manually run **Deploy portfolio to GitHub Pages** from the
+   **Actions** tab.
+
+The site is normally available at <https://beatrice-ceccanti.github.io/site/>.
+
+Pull requests run a separate validation workflow. That workflow does not upload or
+deploy the site.
+
+## Project structure
+
+- `app/home.ts`: homepage markup, styles, scripts, and translations.
+- `content/articles.json`: multilingual article content.
+- `public/portrait.png`: portrait image.
+- `public/sustainable-processes.png`: sustainability illustration.
 - `public/favicon.svg`: favicon.
-- `content/articles.json`: articoli statici.
-- `scripts/build-static.mjs`: generatore delle pagine statiche.
+- `scripts/build-static.mjs`: static-site generator.
+- `scripts/check-static.mjs`: generated-output validator.
+- `scripts/serve-static.mjs`: local preview server.
+- `tests/`: dependency-free Node.js tests.
+- `dist/`: ignored generated output; do not edit it directly.
 
-Gli articoli si aggiungono a `content/articles.json`. Ogni voce usa questo formato:
+## Article content
+
+Add articles to `content/articles.json` using this structure:
 
 ```json
 {
@@ -52,10 +93,20 @@ Gli articoli si aggiungono a `content/articles.json`. Ogni voce usa questo forma
 }
 ```
 
-Le sezioni valide sono `research`, `intensification`, `sustainability`, `about` e `languages`; le lingue sono `it`, `en` e `de`. Gli elementi con `published: false` non vengono inclusi nel sito generato.
+Valid sections are `research`, `intensification`, `sustainability`, `about`, and
+`languages`. Valid language codes are `it`, `en`, and `de`. Set `published` to
+`false` to exclude an article from generated pages. When provided, `updated` must be
+a real calendar date in `YYYY-MM-DD` format.
 
-## Differenze dalla versione con backend
+User-facing article content remains in its intended language. Source code, comments,
+technical documentation, configuration descriptions, tests, and commit messages must
+be written in English.
 
-GitHub Pages ospita solo file statici. Per questo l'editor autenticato, le bozze online, l'API e il database D1 della precedente versione non vengono eseguiti.
+## Archived dynamic version
 
-La versione dinamica completa è conservata in `../archive/beatrice-portfolio-dynamic-990b2ba.zip`, insieme alle istruzioni per ripristinarla. La copia attiva contiene soltanto i file necessari al sito statico.
+GitHub Pages hosts only static files, so the authenticated editor, online drafts, API,
+and D1 database from the previous version are not part of the active site.
+
+The complete dynamic version is preserved in
+`../archive/beatrice-portfolio-dynamic-990b2ba.zip`. Treat the archive as immutable
+unless a task explicitly targets it.

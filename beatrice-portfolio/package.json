@@ -7,7 +7,9 @@
   },
   "scripts": {
     "build": "node scripts/build-static.mjs",
-    "check": "node scripts/check-static.mjs",
+    "check": "npm run build && node scripts/check-static.mjs",
+    "test": "node --test",
+    "validate": "npm run test && npm run check",
     "dev": "npm run build && node scripts/serve-static.mjs",
     "preview": "node scripts/serve-static.mjs"
   },

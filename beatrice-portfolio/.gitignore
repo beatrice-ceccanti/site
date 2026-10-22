@@ -1,13 +1,13 @@
-# Output generato
+# Generated output
 /dist/
 
-# Dipendenze e file locali
+# Dependencies and local files
 /node_modules/
 .env*
 *.log
 .DS_Store
 
-# Stato locale degli strumenti
+# Local tool state
 /.sites-runtime/
 /.agents/
 /.codex/
