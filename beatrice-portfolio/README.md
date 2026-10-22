@@ -56,4 +56,6 @@ Le sezioni valide sono `research`, `intensification`, `sustainability`, `about` 
 
 ## Differenze dalla versione con backend
 
-GitHub Pages ospita solo file statici. Per questo l'editor autenticato, le bozze online, l'API e il database D1 della precedente versione non vengono eseguiti. I vecchi file sono ancora presenti come riferimento, ma la build statica usa soltanto i contenuti elencati sopra.
+GitHub Pages ospita solo file statici. Per questo l'editor autenticato, le bozze online, l'API e il database D1 della precedente versione non vengono eseguiti.
+
+La versione dinamica completa è conservata in `../archive/beatrice-portfolio-dynamic-990b2ba.zip`, insieme alle istruzioni per ripristinarla. La copia attiva contiene soltanto i file necessari al sito statico.
