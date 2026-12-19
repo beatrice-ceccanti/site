@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "section": "about",
+    "language": "it",
+    "title": "Profilo professionale",
+    "body": "Sono dottoranda in Ingegneria Chimica nel gruppo Chemical Process Intensification del Dipartimento di Chemical Engineering and Chemistry della Eindhoven University of Technology (TU/e). La mia ricerca si concentra sull’intensificazione dei processi chimici e sullo sviluppo di tecnologie sostenibili. Italiano, inglese e tedesco completano un profilo orientato alla collaborazione internazionale.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "about",
+    "language": "en",
+    "title": "Professional profile",
+    "body": "I am a PhD student in Chemical Engineering in the Chemical Process Intensification group within the Department of Chemical Engineering and Chemistry at Eindhoven University of Technology (TU/e). My research focuses on chemical process intensification and the development of sustainable technologies. Italian, English, and German complete a profile shaped by international collaboration.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "about",
+    "language": "de",
+    "title": "Berufliches Profil",
+    "body": "Ich promoviere im Bereich Chemieingenieurwesen in der Forschungsgruppe Chemical Process Intensification am Department of Chemical Engineering and Chemistry der Eindhoven University of Technology (TU/e). Meine Forschung konzentriert sich auf chemische Prozessintensivierung und die Entwicklung nachhaltiger Technologien. Italienisch, Englisch und Deutsch ergänzen ein Profil, das von internationaler Zusammenarbeit geprägt ist.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "intensification",
+    "language": "it",
+    "title": "Intensificazione dei processi chimici",
+    "body": "Il mio interesse riguarda processi chimici più compatti e integrati, ripensando il modo in cui le diverse operazioni vengono organizzate e collegate. L’intensificazione dei processi è uno dei due assi principali del mio percorso di dottorato.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "intensification",
+    "language": "en",
+    "title": "Chemical process intensification",
+    "body": "My interest lies in more compact and integrated chemical processes, rethinking how different operations are organised and connected. Process intensification is one of the two main areas of my PhD work.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "intensification",
+    "language": "de",
+    "title": "Chemische Prozessintensivierung",
+    "body": "Mein Interesse gilt kompakteren und stärker integrierten chemischen Prozessen sowie der Frage, wie einzelne Verfahrensschritte organisiert und miteinander verbunden werden. Prozessintensivierung ist einer der beiden Schwerpunkte meiner Promotion.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "sustainability",
+    "language": "it",
+    "title": "Innovazione e sostenibilità",
+    "body": "Esplorare tecnologie innovative che contribuiscono allo sviluppo sostenibile nell’ambito dell’ingegneria chimica significa considerare insieme processi, energia e risorse. Questo è il secondo asse che orienta il mio percorso di ricerca.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "sustainability",
+    "language": "en",
+    "title": "Innovation and sustainability",
+    "body": "Exploring innovative technologies that contribute to sustainable development in chemical engineering means considering processes, energy, and resources together. This is the second area that guides my research path.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "sustainability",
+    "language": "de",
+    "title": "Innovation und Nachhaltigkeit",
+    "body": "Innovative Technologien zu erforschen, die zu einer nachhaltigen Entwicklung im Chemieingenieurwesen beitragen, bedeutet Prozesse, Energie und Ressourcen gemeinsam zu betrachten. Dies ist der zweite Schwerpunkt meines Forschungswegs.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "languages",
+    "language": "it",
+    "title": "Lingue e collaborazione internazionale",
+    "body": "Italiano, inglese e tedesco fanno parte del mio profilo professionale e sostengono lo studio, la ricerca e la collaborazione in contesti internazionali.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "languages",
+    "language": "en",
+    "title": "Languages and international collaboration",
+    "body": "Italian, English, and German are part of my professional profile and support study, research, and collaboration in international settings.",
+    "published": true,
+    "updated": "2026-11-13"
+  },
+  {
+    "section": "languages",
+    "language": "de",
+    "title": "Sprachen und internationale Zusammenarbeit",
+    "body": "Italienisch, Englisch und Deutsch gehören zu meinem beruflichen Profil und unterstützen Studium, Forschung und Zusammenarbeit in internationalen Kontexten.",
+    "published": true,
+    "updated": "2026-11-13"
+  }
+]

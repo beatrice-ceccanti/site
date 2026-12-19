@@ -9,11 +9,16 @@ a server, database, or npm dependencies and is ready for GitHub Pages.
 
 ## Local preview
 
-From the `beatrice-portfolio` directory, run:
+Open a terminal in VS Code. If the terminal starts in the repository root
+(`website-project`), enter the website directory first and then start the preview:
 
 ```sh
+cd beatrice-portfolio
 npm run dev
 ```
+
+If the terminal is already in `beatrice-portfolio`, run only `npm run dev`. On
+Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd run dev` instead.
 
 The command rebuilds the site and serves it at <http://127.0.0.1:4173>. Press
 `Ctrl+C` to stop the server.

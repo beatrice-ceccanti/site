@@ -8,7 +8,7 @@ const outputDirectory = path.join(projectRoot, "dist");
 const supportedLanguages = ["it", "en", "de"];
 
 const sections = {
-  research: ["Ricerca", "Research", "Forschung"],
+  research: ["Ingegneria chimica", "Chemical Engineering", "Chemieingenieurwesen"],
   intensification: [
     "Intensificazione dei processi",
     "Process intensification",
@@ -25,25 +25,103 @@ const sections = {
 
 const sectionCopy = {
   it: {
-    eyebrow: "Articoli",
-    description: "Articoli e approfondimenti su questo tema.",
     empty: "Non ci sono ancora articoli in italiano.",
-    back: "Portfolio",
+    back: "Torna al portfolio",
     language: "Lingua",
   },
   en: {
-    eyebrow: "Articles",
-    description: "Articles and insights on this topic.",
     empty: "No articles in English yet.",
-    back: "Portfolio",
+    back: "Back to portfolio",
     language: "Language",
   },
   de: {
-    eyebrow: "Artikel",
-    description: "Artikel und Einblicke zu diesem Thema.",
     empty: "Noch keine Artikel auf Deutsch.",
-    back: "Portfolio",
+    back: "Zurück zum Portfolio",
     language: "Sprache",
+  },
+};
+
+const sectionIntros = {
+  research: {
+    it: {
+      eyebrow: "Ambiti di ricerca",
+      description:
+        "Due ambiti connessi: intensificazione dei processi chimici e sviluppo di tecnologie sostenibili.",
+    },
+    en: {
+      eyebrow: "Research areas",
+      description:
+        "Two connected areas: chemical process intensification and the development of sustainable technologies.",
+    },
+    de: {
+      eyebrow: "Forschungsbereiche",
+      description:
+        "Zwei verbundene Bereiche: chemische Prozessintensivierung und die Entwicklung nachhaltiger Technologien.",
+    },
+  },
+  intensification: {
+    it: {
+      eyebrow: "Ambito di ricerca",
+      description:
+        "Ripensare come le operazioni dei processi chimici vengono organizzate, integrate e collegate.",
+    },
+    en: {
+      eyebrow: "Research area",
+      description:
+        "Rethinking how chemical process operations are organised, integrated, and connected.",
+    },
+    de: {
+      eyebrow: "Forschungsbereich",
+      description:
+        "Neu denken, wie chemische Verfahrensschritte organisiert, integriert und miteinander verbunden werden.",
+    },
+  },
+  sustainability: {
+    it: {
+      eyebrow: "Ambito di ricerca",
+      description:
+        "Innovazione e sostenibilità nell’ingegneria chimica, con attenzione a processi, energia e risorse.",
+    },
+    en: {
+      eyebrow: "Research area",
+      description:
+        "Innovation and sustainability in chemical engineering, with attention to processes, energy, and resources.",
+    },
+    de: {
+      eyebrow: "Forschungsbereich",
+      description:
+        "Innovation und Nachhaltigkeit im Chemieingenieurwesen mit Blick auf Prozesse, Energie und Ressourcen.",
+    },
+  },
+  about: {
+    it: {
+      eyebrow: "Profilo professionale",
+      description:
+        "Il mio ruolo, il contesto di ricerca e la dimensione internazionale del mio percorso.",
+    },
+    en: {
+      eyebrow: "Professional profile",
+      description: "My role, research context, and the international dimension of my path.",
+    },
+    de: {
+      eyebrow: "Berufliches Profil",
+      description:
+        "Meine Rolle, mein Forschungskontext und die internationale Dimension meines Weges.",
+    },
+  },
+  languages: {
+    it: {
+      eyebrow: "Profilo",
+      description: "Italiano, inglese e tedesco come parte del mio percorso professionale.",
+    },
+    en: {
+      eyebrow: "Profile",
+      description: "Italian, English, and German as part of my professional path.",
+    },
+    de: {
+      eyebrow: "Profil",
+      description: "Italienisch, Englisch und Deutsch als Teil meines beruflichen Weges.",
+    },
   },
 };
 
@@ -150,13 +228,14 @@ function makeSectionPage(slug, head, articles) {
       )
       .replace(
         /<meta name="description" content="[^"]*">/,
-        `<meta name="description" content="${sectionCopy.it.description}">`,
+        `<meta name="description" content="${sectionIntros[slug].it.description}">`,
       ),
   );
 
   const script = `
 const sectionNames=${serializeForScript(sections[slug])};
 const copy=${serializeForScript(sectionCopy)};
+const intro=${serializeForScript(sectionIntros[slug])};
 const articles=${serializeForScript(pageArticles)};
 const languageIndexes={it:0,en:1,de:2};
 const locale=document.getElementById('locale');
@@ -189,8 +268,8 @@ function setLanguage(language){
   document.documentElement.lang=language;
   locale.value=language;
   document.getElementById('heading').textContent=sectionNames[languageIndexes[language]];
-  document.getElementById('eyebrow').textContent=copy[language].eyebrow;
-  document.getElementById('description').textContent=copy[language].description;
+  document.getElementById('eyebrow').textContent=intro[language].eyebrow;
+  document.getElementById('description').textContent=intro[language].description;
   document.getElementById('back').textContent=copy[language].back;
   document.getElementById('locale-label').textContent=copy[language].language;
   document.title=sectionNames[languageIndexes[language]]+' · Beatrice Ceccanti';
@@ -218,9 +297,9 @@ ${pageHead}
     </nav>
   </header>
   <main class="article-wrap">
-    <p class="eyebrow" id="eyebrow">Articoli</p>
+    <p class="eyebrow" id="eyebrow">${sectionIntros[slug].it.eyebrow}</p>
     <h1 id="heading">${sections[slug][0]}</h1>
-    <p class="article-intro" id="description">${sectionCopy.it.description}</p>
+    <p class="article-intro" id="description">${sectionIntros[slug].it.description}</p>
     <div id="articles" aria-live="polite"></div>
   </main>
   <script>${script}</script>
