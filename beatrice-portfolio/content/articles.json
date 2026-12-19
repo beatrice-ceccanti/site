@@ -2,26 +2,74 @@
   {
     "section": "about",
     "language": "it",
-    "title": "Profilo professionale",
-    "body": "Sono dottoranda in Ingegneria Chimica nel gruppo Chemical Process Intensification del Dipartimento di Chemical Engineering and Chemistry della Eindhoven University of Technology (TU/e). La mia ricerca si concentra sull’intensificazione dei processi chimici e sullo sviluppo di tecnologie sostenibili. Italiano, inglese e tedesco completano un profilo orientato alla collaborazione internazionale.",
+    "title": "Profilo accademico",
+    "body": "Beatrice Ceccanti è entrata a far parte del gruppo Chemical Process Intensification del Dipartimento di Chemical Engineering and Chemistry della Eindhoven University of Technology il 1° aprile 2026 come dottoranda. Il suo progetto si concentra sullo sviluppo di nuovi concetti di riscaldamento elettrico in sistemi integrati. Ha conseguito la Laurea Magistrale in Ingegneria Chimica e dei Processi Sostenibili nel novembre 2025 presso il Politecnico di Torino. La sua tesi magistrale è stata svolta nell’ambito di una collaborazione tra Eindhoven University of Technology e Politecnico di Torino, durante la quale ha studiato la modellazione della sezione di adsorbimento del processo di Direct Air Capture (DAC) utilizzando tecniche innovative di intelligenza artificiale, tra cui Physics-Informed Neural Networks e Deep Operator Networks. Durante la laurea magistrale ha trascorso sei mesi alla Technische Universität Berlin, frequentando corsi sia in inglese sia in tedesco. Ha inoltre conseguito la Laurea Triennale presso il Politecnico di Torino.",
     "published": true,
-    "updated": "2026-11-13"
+    "updated": "2026-12-19"
   },
   {
     "section": "about",
     "language": "en",
-    "title": "Professional profile",
-    "body": "I am a PhD student in Chemical Engineering in the Chemical Process Intensification group within the Department of Chemical Engineering and Chemistry at Eindhoven University of Technology (TU/e). My research focuses on chemical process intensification and the development of sustainable technologies. Italian, English, and German complete a profile shaped by international collaboration.",
+    "title": "Academic profile",
+    "body": "Beatrice Ceccanti joined the Chemical Process Intensification group in the Department of Chemical Engineering and Chemistry at Eindhoven University of Technology on April 1, 2026, as a doctoral candidate. Her project focuses on the development of novel electrical heating concepts in integrated systems. She received her MSc in Chemical Engineering and Sustainable Processes in November 2025 from Politecnico di Torino. Her Master’s thesis was conducted through a collaboration between Eindhoven University of Technology and Politecnico di Torino, during which she worked on modelling the adsorption section of the Direct Air Capture (DAC) process using novel AI modelling techniques, including Physics-Informed Neural Networks and Deep Operator Networks. During her Master’s studies, she spent six months at Technische Universität Berlin, where she completed courses in both English and German. She also received her BSc from Politecnico di Torino.",
     "published": true,
-    "updated": "2026-11-13"
+    "updated": "2026-12-19"
   },
   {
     "section": "about",
     "language": "de",
-    "title": "Berufliches Profil",
-    "body": "Ich promoviere im Bereich Chemieingenieurwesen in der Forschungsgruppe Chemical Process Intensification am Department of Chemical Engineering and Chemistry der Eindhoven University of Technology (TU/e). Meine Forschung konzentriert sich auf chemische Prozessintensivierung und die Entwicklung nachhaltiger Technologien. Italienisch, Englisch und Deutsch ergänzen ein Profil, das von internationaler Zusammenarbeit geprägt ist.",
+    "title": "Akademisches Profil",
+    "body": "Beatrice Ceccanti trat am 1. April 2026 als Doktorandin der Forschungsgruppe Chemical Process Intensification am Department of Chemical Engineering and Chemistry der Eindhoven University of Technology bei. Ihr Projekt konzentriert sich auf die Entwicklung neuartiger elektrischer Beheizungskonzepte in integrierten Systemen. Im November 2025 erwarb sie ihren Masterabschluss in Chemical Engineering and Sustainable Processes am Politecnico di Torino. Ihre Masterarbeit entstand in Zusammenarbeit zwischen der Eindhoven University of Technology und dem Politecnico di Torino. Dabei beschäftigte sie sich mit der Modellierung der Adsorptionsstufe des Direct-Air-Capture-(DAC)-Prozesses mithilfe neuer KI-basierter Modellierungstechniken wie Physics-Informed Neural Networks und Deep Operator Networks. Während ihres Masterstudiums verbrachte sie sechs Monate an der Technischen Universität Berlin und absolvierte Lehrveranstaltungen sowohl auf Englisch als auch auf Deutsch. Auch ihren Bachelorabschluss erwarb sie am Politecnico di Torino.",
     "published": true,
-    "updated": "2026-11-13"
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "it",
+    "title": "Esperienze internazionali",
+    "body": "Durante la laurea magistrale ho trascorso sei mesi alla Technische Universität Berlin, frequentando corsi in inglese e in tedesco. La mia tesi magistrale si è inoltre svolta nell’ambito di una collaborazione internazionale tra Politecnico di Torino e Eindhoven University of Technology.",
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "en",
+    "title": "International experience",
+    "body": "During my Master’s studies, I spent six months at Technische Universität Berlin, completing courses in both English and German. My Master’s thesis was also conducted through an international collaboration between Politecnico di Torino and Eindhoven University of Technology.",
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "de",
+    "title": "Internationale Erfahrung",
+    "body": "Während meines Masterstudiums verbrachte ich sechs Monate an der Technischen Universität Berlin und absolvierte Lehrveranstaltungen sowohl auf Englisch als auch auf Deutsch. Meine Masterarbeit entstand außerdem im Rahmen einer internationalen Zusammenarbeit zwischen dem Politecnico di Torino und der Eindhoven University of Technology.",
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "it",
+    "title": "Lingue",
+    "body": "Italiano, inglese e tedesco fanno parte del mio profilo professionale e sostengono lo studio, la ricerca e la collaborazione in contesti internazionali.",
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "en",
+    "title": "Languages",
+    "body": "Italian, English, and German are part of my professional profile and support study, research, and collaboration in international settings.",
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "section": "about",
+    "language": "de",
+    "title": "Sprachen",
+    "body": "Italienisch, Englisch und Deutsch gehören zu meinem beruflichen Profil und unterstützen Studium, Forschung und Zusammenarbeit in internationalen Kontexten.",
+    "published": true,
+    "updated": "2026-12-19"
   },
   {
     "section": "intensification",
@@ -68,30 +116,6 @@
     "language": "de",
     "title": "Innovation und Nachhaltigkeit",
     "body": "Innovative Technologien zu erforschen, die zu einer nachhaltigen Entwicklung im Chemieingenieurwesen beitragen, bedeutet Prozesse, Energie und Ressourcen gemeinsam zu betrachten. Dies ist der zweite Schwerpunkt meines Forschungswegs.",
-    "published": true,
-    "updated": "2026-11-13"
-  },
-  {
-    "section": "languages",
-    "language": "it",
-    "title": "Lingue e collaborazione internazionale",
-    "body": "Italiano, inglese e tedesco fanno parte del mio profilo professionale e sostengono lo studio, la ricerca e la collaborazione in contesti internazionali.",
-    "published": true,
-    "updated": "2026-11-13"
-  },
-  {
-    "section": "languages",
-    "language": "en",
-    "title": "Languages and international collaboration",
-    "body": "Italian, English, and German are part of my professional profile and support study, research, and collaboration in international settings.",
-    "published": true,
-    "updated": "2026-11-13"
-  },
-  {
-    "section": "languages",
-    "language": "de",
-    "title": "Sprachen und internationale Zusammenarbeit",
-    "body": "Italienisch, Englisch und Deutsch gehören zu meinem beruflichen Profil und unterstützen Studium, Forschung und Zusammenarbeit in internationalen Kontexten.",
     "published": true,
     "updated": "2026-11-13"
   }

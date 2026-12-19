@@ -7,7 +7,13 @@ import { normalizeBasePath } from "./build-static.mjs";
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(projectRoot, "dist");
 const basePath = normalizeBasePath(process.env.PAGES_BASE_PATH);
-const sections = ["research", "intensification", "sustainability", "about", "languages"];
+const sections = [
+  "projects",
+  "intensification",
+  "sustainability",
+  "about",
+  "contacts",
+];
 const htmlFiles = [
   "index.html",
   ...sections.map((section) => `section/${section}/index.html`),
@@ -126,6 +132,20 @@ function validateDocumentStructure(relativePath, html) {
 
   if (relativePath === "index.html") {
     assert(/<main\b[^>]*\bid=["']home["']/i.test(html), `Missing homepage main id in ${location}`);
+  } else if (relativePath === "section/contacts/index.html") {
+    assert(
+      /<address\b[^>]*\bid=["']contact-details["']/i.test(html),
+      `Missing contact details in ${location}`,
+    );
+    assert(
+      html.includes("https://orcid.org/0009-0004-1772-2947"),
+      `Missing ORCID profile in ${location}`,
+    );
+  } else if (relativePath === "section/projects/index.html") {
+    assert(
+      /<div\b[^>]*\bid=["']projects["']/i.test(html),
+      `Missing project container in ${location}`,
+    );
   } else {
     assert(
       /<div\b[^>]*\bid=["']articles["']/i.test(html),

@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "hycarb",
+    "category": "research",
+    "language": "it",
+    "title": "HyCARB",
+    "period": "2026–2030",
+    "body": "HyCARB (Hydrogen and Green Electrons for Carbon-based Chemistry) è il progetto nel quale si inserisce il mio dottorato. Il programma riunisce università, istituti di ricerca e partner industriali per sviluppare vie sostenibili e competitive per la chimica del carbonio usando idrogeno verde, elettricità rinnovabile e CO₂ catturata. Sviluppa e confronta percorsi termici ed elettrochimici, con attenzione a efficienza, flessibilità, robustezza e funzionamento in presenza di una disponibilità variabile di energia rinnovabile.",
+    "sources": [
+      {
+        "label": "TU/e",
+        "url": "https://www.tue.nl/en/news-and-events/news-overview/04-08-2025-over-45-million-euros-for-sustainable-industry-with-green-hydrogen"
+      },
+      {
+        "label": "TNO",
+        "url": "https://www.tno.nl/en/sustainable/industry/carbon-neutral-industry/hycarb/"
+      },
+      {
+        "label": "GroenvermogenNL",
+        "url": "https://groenvermogennl.org/en/project/hycarb-hydrogen-and-green-electrons-for-carbon-based-chemistry/"
+      }
+    ],
+    "published": true,
+    "updated": "2026-12-19",
+    "focus": "Nel mio dottorato mi concentro sullo sviluppo di nuovi sistemi di elettrificazione applicati all’utilizzo della CO₂, con particolare attenzione ai processi sorption-enhanced."
+  },
+  {
+    "slug": "hycarb",
+    "category": "research",
+    "language": "en",
+    "title": "HyCARB",
+    "period": "2026–2030",
+    "body": "HyCARB (Hydrogen and Green Electrons for Carbon-based Chemistry) is the project in which my PhD is embedded. The programme brings together universities, research institutes, and industry partners to develop sustainable and competitive routes for carbon chemistry using green hydrogen, renewable electricity, and captured CO₂. It develops and compares thermal and electrochemical pathways, with attention to efficiency, flexibility, robustness, and operation under variable renewable-energy availability.",
+    "sources": [
+      {
+        "label": "TU/e",
+        "url": "https://www.tue.nl/en/news-and-events/news-overview/04-08-2025-over-45-million-euros-for-sustainable-industry-with-green-hydrogen"
+      },
+      {
+        "label": "TNO",
+        "url": "https://www.tno.nl/en/sustainable/industry/carbon-neutral-industry/hycarb/"
+      },
+      {
+        "label": "GroenvermogenNL",
+        "url": "https://groenvermogennl.org/en/project/hycarb-hydrogen-and-green-electrons-for-carbon-based-chemistry/"
+      }
+    ],
+    "published": true,
+    "updated": "2026-12-19",
+    "focus": "My PhD focuses on developing novel electrification systems for CO₂ utilisation, with particular attention to sorption-enhanced processes."
+  },
+  {
+    "slug": "hycarb",
+    "category": "research",
+    "language": "de",
+    "title": "HyCARB",
+    "period": "2026–2030",
+    "body": "HyCARB (Hydrogen and Green Electrons for Carbon-based Chemistry) ist das Projekt, in das meine Promotion eingebettet ist. Das Programm bringt Universitäten, Forschungsinstitute und Industriepartner zusammen, um nachhaltige und wettbewerbsfähige Wege für die Kohlenstoffchemie auf Basis von grünem Wasserstoff, erneuerbarem Strom und abgeschiedenem CO₂ zu entwickeln. Es entwickelt und vergleicht thermische und elektrochemische Pfade mit Blick auf Effizienz, Flexibilität, Robustheit und den Betrieb bei schwankender Verfügbarkeit erneuerbarer Energie.",
+    "sources": [
+      {
+        "label": "TU/e",
+        "url": "https://www.tue.nl/en/news-and-events/news-overview/04-08-2025-over-45-million-euros-for-sustainable-industry-with-green-hydrogen"
+      },
+      {
+        "label": "TNO",
+        "url": "https://www.tno.nl/en/sustainable/industry/carbon-neutral-industry/hycarb/"
+      },
+      {
+        "label": "GroenvermogenNL",
+        "url": "https://groenvermogennl.org/en/project/hycarb-hydrogen-and-green-electrons-for-carbon-based-chemistry/"
+      }
+    ],
+    "published": true,
+    "updated": "2026-12-19",
+    "focus": "In meiner Promotion konzentriere ich mich auf die Entwicklung neuartiger Elektrifizierungssysteme für die CO₂-Nutzung, insbesondere für sorptionsverstärkte Prozesse."
+  },
+  {
+    "slug": "masters-thesis",
+    "category": "academic",
+    "language": "it",
+    "title": "Tesi magistrale: da PINNs a DeepONets",
+    "period": "2025",
+    "body": "La mia tesi magistrale, svolta in collaborazione tra Politecnico di Torino e Eindhoven University of Technology, ha riguardato la modellazione della sezione di adsorbimento di un processo di Direct Air Capture (DAC). Ho sviluppato e studiato tecniche di intelligenza artificiale per la modellazione, tra cui Physics-Informed Neural Networks (PINNs) e Deep Operator Networks (DeepONets), applicate a processi ciclici di adsorbimento.",
+    "sources": [],
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "slug": "masters-thesis",
+    "category": "academic",
+    "language": "en",
+    "title": "Master’s thesis: From PINNs to DeepONets",
+    "period": "2025",
+    "body": "My Master’s thesis, conducted through a collaboration between Politecnico di Torino and Eindhoven University of Technology, focused on modelling the adsorption section of a Direct Air Capture (DAC) process. I developed and studied AI modelling techniques, including Physics-Informed Neural Networks (PINNs) and Deep Operator Networks (DeepONets), applied to cyclic adsorption processes.",
+    "sources": [],
+    "published": true,
+    "updated": "2026-12-19"
+  },
+  {
+    "slug": "masters-thesis",
+    "category": "academic",
+    "language": "de",
+    "title": "Masterarbeit: Von PINNs zu DeepONets",
+    "period": "2025",
+    "body": "Meine Masterarbeit, die in Zusammenarbeit zwischen dem Politecnico di Torino und der Eindhoven University of Technology entstand, befasste sich mit der Modellierung der Adsorptionsstufe eines Direct-Air-Capture-(DAC)-Prozesses. Ich entwickelte und untersuchte KI-basierte Modellierungstechniken, darunter Physics-Informed Neural Networks (PINNs) und Deep Operator Networks (DeepONets), für zyklische Adsorptionsprozesse.",
+    "sources": [],
+    "published": true,
+    "updated": "2026-12-19"
+  }
+]

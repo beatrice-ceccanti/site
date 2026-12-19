@@ -8,6 +8,7 @@ import {
   serializeForScript,
   siteUrl,
   validateArticles,
+  validateProjects,
 } from "../scripts/build-static.mjs";
 
 test("normalizeBasePath normalizes supported root and project paths", () => {
@@ -33,14 +34,16 @@ test("normalizeBasePath rejects unsafe values", () => {
 
 test("siteUrl generates root and GitHub Pages URLs", () => {
   assert.equal(siteUrl("/", ""), "/");
-  assert.equal(siteUrl("/section/research", ""), "/section/research");
+  assert.equal(siteUrl("/section/projects", ""), "/section/projects");
+  assert.equal(siteUrl("/section/contacts", ""), "/section/contacts");
   assert.equal(siteUrl("/", "/site"), "/site/");
-  assert.equal(siteUrl("/section/research", "/site"), "/site/section/research");
+  assert.equal(siteUrl("/section/projects", "/site"), "/site/section/projects");
+  assert.equal(siteUrl("/section/contacts", "/site"), "/site/section/contacts");
 });
 
 test("rewriteRootUrls prefixes only root-relative HTML references", () => {
   const source = [
-    '<a href="/section/research">Research</a>',
+    '<a href="/section/projects">Projects</a>',
     "<img src='/portrait.png'>",
     '<a href="//example.com/path">External</a>',
     '<a href="https://example.com/path">External</a>',
@@ -49,7 +52,7 @@ test("rewriteRootUrls prefixes only root-relative HTML references", () => {
 
   const result = rewriteRootUrls(source, "/site");
 
-  assert.match(result, /href="\/site\/section\/research"/);
+  assert.match(result, /href="\/site\/section\/projects"/);
   assert.match(result, /src='\/site\/portrait\.png'/);
   assert.match(result, /href="\/\/example\.com\/path"/);
   assert.match(result, /href="https:\/\/example\.com\/path"/);
@@ -150,4 +153,77 @@ test("validateArticles rejects invalid publication and date values", () => {
     () => validateArticles([{ ...baseArticle, updated: "2025-02-29" }]),
     /updated must be a valid date/,
   );
+});
+
+test("validateProjects normalizes complete multilingual project content", () => {
+  const project = {
+    slug: "hycarb",
+    category: "research",
+    language: "en",
+    title: " HyCARB ",
+    period: " 2026–2030 ",
+    body: " Project body ",
+    sources: [{ label: " TNO ", url: "https://example.com/project" }],
+    updated: "2026-12-19",
+  };
+  const result = validateProjects([
+    project,
+    { ...project, language: "it" },
+    { ...project, language: "de" },
+  ]);
+
+  assert.equal(result.length, 3);
+  assert.deepEqual(result[0], {
+    slug: "hycarb",
+    category: "research",
+    language: "en",
+    title: "HyCARB",
+    period: "2026–2030",
+    body: "Project body",
+    focus: "",
+    sources: [{ label: "TNO", url: "https://example.com/project" }],
+    published: true,
+    updated: "2026-12-19",
+  });
+});
+
+test("validateProjects rejects invalid and duplicate project content", () => {
+  const validProject = {
+    slug: "project-name",
+    category: "academic",
+    language: "it",
+    title: "Project",
+    period: "2025",
+    body: "Body",
+    sources: [],
+  };
+
+  assert.throws(() => validateProjects({}), /must contain an array/);
+  assert.throws(
+    () => validateProjects([{ ...validProject, slug: "Invalid slug" }]),
+    /slug must use lowercase/,
+  );
+  assert.throws(
+    () => validateProjects([{ ...validProject, category: "international" }]),
+    /category must be research or academic/,
+  );
+  assert.throws(
+    () => validateProjects([{ ...validProject, focus: 42 }]),
+    /focus must be a string/,
+  );
+  assert.throws(
+    () =>
+      validateProjects([
+        {
+          ...validProject,
+          sources: [{ label: "Source", url: "http://example.com" }],
+        },
+      ]),
+    /URL must use HTTPS/,
+  );
+  assert.throws(
+    () => validateProjects([validProject, { ...validProject }]),
+    /duplicate slug and language/,
+  );
+  assert.throws(() => validateProjects([validProject]), /missing languages: en, de/);
 });

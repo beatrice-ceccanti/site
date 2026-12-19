@@ -74,6 +74,7 @@ deploy the site.
 
 - `app/home.ts`: homepage markup, styles, scripts, and translations.
 - `content/articles.json`: multilingual article content.
+- `content/projects.json`: multilingual project content and project groups.
 - `public/portrait.png`: portrait image.
 - `public/sustainable-processes.png`: sustainability illustration.
 - `public/favicon.svg`: favicon.
@@ -106,6 +107,35 @@ a real calendar date in `YYYY-MM-DD` format.
 User-facing article content remains in its intended language. Source code, comments,
 technical documentation, configuration descriptions, tests, and commit messages must
 be written in English.
+
+## Project content
+
+Add projects to `content/projects.json` using this structure:
+
+```json
+{
+  "slug": "project-name",
+  "category": "research",
+  "language": "en",
+  "title": "Project title",
+  "period": "2026–2030",
+  "body": "Project description.",
+  "focus": "Optional description of the personal research focus.",
+  "sources": [
+    {
+      "label": "Official source",
+      "url": "https://example.com/project"
+    }
+  ],
+  "published": true,
+  "updated": "2026-12-19"
+}
+```
+
+Valid project categories are `research` and `academic`. Project source URLs must use
+HTTPS. The optional `focus` field adds a highlighted personal contribution alongside
+the general project description. Each project must provide one localized entry per
+supported language.
 
 ## Archived dynamic version
 
